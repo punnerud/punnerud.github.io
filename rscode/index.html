@@ -37,7 +37,7 @@ async function localeBundle(locale) {
   // Browsers report Norwegian as `no` as well as `nb`.
   if (locale === 'no' || locale.startsWith('no-')) locale = 'nb';
   while (locale && !locale.startsWith('en')) {
-    const response = await fetch(`locales/${locale}.bundle?v=a4d27d44c914`);
+    const response = await fetch(`locales/${locale}.bundle?v=7dcc96723466`);
     if (response.ok) return response.arrayBuffer();
     const dash = locale.lastIndexOf('-');
     if (dash <= 0) break;
@@ -74,7 +74,7 @@ try {
   try { stored = localStorage.getItem('rscode.locale'); } catch {}
   const flag = args.includes('--locale') ? args[args.indexOf('--locale') + 1] : undefined;
   if (!flag) args.push('--locale', stored ?? 'en');
-  const [wasm, bundle, translations, glue] = await Promise.all([download('rscode_bg.wasm?v=a4d27d44c914', 0), download('app.bundle?v=a4d27d44c914', 1), localeBundle(flag ?? stored ?? 'en'), import('./rscode.js?v=a4d27d44c914')]);
+  const [wasm, bundle, translations, glue] = await Promise.all([download('rscode_bg.wasm?v=7dcc96723466', 0), download('app.bundle?v=7dcc96723466', 1), localeBundle(flag ?? stored ?? 'en'), import('./rscode.js?v=7dcc96723466')]);
   text.textContent = 'Starting…';
   await glue.default({ module_or_path: await wasm.arrayBuffer() });
   if (translations) glue.mount(new Uint8Array(translations));
