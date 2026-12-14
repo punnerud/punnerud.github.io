@@ -1,5 +1,5 @@
-import { language, store } from './snippets/app-0cd1cead3f0174fd/inline0.js?v=81eee454e808';
-import { ask, pick } from './snippets/app-0cd1cead3f0174fd/src/file_dialog/web.js?v=81eee454e808';
+import { language, store } from './snippets/app-0cd1cead3f0174fd/inline0.js?v=8a504956f99f';
+import { ask, pick } from './snippets/app-0cd1cead3f0174fd/src/file_dialog/web.js?v=8a504956f99f';
 import * as import1 from "./snippets/app-0cd1cead3f0174fd/inline0.js"
 
 
