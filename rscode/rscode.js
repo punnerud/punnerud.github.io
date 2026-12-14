@@ -1,5 +1,6 @@
-import { language, store } from './snippets/app-0cd1cead3f0174fd/inline0.js?v=8a504956f99f';
-import { ask, pick } from './snippets/app-0cd1cead3f0174fd/src/file_dialog/web.js?v=8a504956f99f';
+import { language, store } from './snippets/app-0cd1cead3f0174fd/inline0.js?v=2f98554d86d8';
+import { ask, pick } from './snippets/app-0cd1cead3f0174fd/src/file_dialog/web.js?v=2f98554d86d8';
+import { create, hide, place, remove } from './snippets/app-0cd1cead3f0174fd/src/webview/preview.js?v=2f98554d86d8';
 import * as import1 from "./snippets/app-0cd1cead3f0174fd/inline0.js"
 
 
@@ -515,6 +516,9 @@ function __wbg_get_imports() {
             const ret = arg0.createView(arg1);
             return ret;
         }, arguments); },
+        __wbg_create_be0b86ee9eb96630: function(arg0, arg1, arg2, arg3, arg4) {
+            create(arg0 >>> 0, getStringFromWasm0(arg1, arg2), getArrayU8FromWasm0(arg3, arg4));
+        },
         __wbg_ctrlKey_97b77227d0599549: function(arg0) {
             const ret = arg0.ctrlKey;
             return ret;
@@ -1031,6 +1035,9 @@ function __wbg_get_imports() {
         __wbg_height_ce5f2b5901ba05ab: function(arg0) {
             const ret = arg0.height;
             return ret;
+        },
+        __wbg_hide_6b957d8dbfdeeb4e: function(arg0) {
+            hide(arg0 >>> 0);
         },
         __wbg_includes_40dae55ee37516e5: function(arg0, arg1, arg2) {
             const ret = arg0.includes(arg1, arg2);
@@ -1561,6 +1568,9 @@ function __wbg_get_imports() {
         __wbg_pixelStorei_6dd56b4da047c480: function(arg0, arg1, arg2) {
             arg0.pixelStorei(arg1 >>> 0, arg2);
         },
+        __wbg_place_eae8a122da1f5e76: function(arg0, arg1, arg2, arg3, arg4) {
+            place(arg0 >>> 0, arg1, arg2, arg3, arg4);
+        },
         __wbg_platform_52fc79c201f26d9a: function() { return handleError(function (arg0, arg1) {
             const ret = arg1.platform;
             const ptr1 = passStringToWasm0(ret, wasm.__wbindgen_malloc_command_export, wasm.__wbindgen_realloc_command_export);
@@ -1646,6 +1656,9 @@ function __wbg_get_imports() {
         __wbg_removeEventListener_4e20bd5fac3de092: function() { return handleError(function (arg0, arg1, arg2, arg3) {
             arg0.removeEventListener(getStringFromWasm0(arg1, arg2), arg3);
         }, arguments); },
+        __wbg_remove_211636297f620e7b: function(arg0) {
+            remove(arg0 >>> 0);
+        },
         __wbg_remove_8228e91d7ddbc755: function(arg0) {
             arg0.remove();
         },

@@ -37,7 +37,7 @@ async function localeBundle(locale) {
   // Browsers report Norwegian as `no` as well as `nb`.
   if (locale === 'no' || locale.startsWith('no-')) locale = 'nb';
   while (locale && !locale.startsWith('en')) {
-    const response = await fetch(`locales/${locale}.bundle?v=8a504956f99f`);
+    const response = await fetch(`locales/${locale}.bundle?v=2f98554d86d8`);
     if (response.ok) return response.arrayBuffer();
     const dash = locale.lastIndexOf('-');
     if (dash <= 0) break;
@@ -48,12 +48,12 @@ try {
   if (!navigator.gpu) throw new Error('This browser has no WebGPU. Use a current Chrome, Edge, Safari or Firefox.');
   // Every ?arg= of the address is a command line argument, as in ?arg=--locale&arg=de.
   const args = new URLSearchParams(location.search).getAll('arg');
-  // The display language: --locale, else the one picked in the app (kept in localStorage), else the browser's.
+  // The display language: --locale, else the one picked in the app (kept in localStorage), else English.
   let stored = null;
   try { stored = localStorage.getItem('rscode.locale'); } catch {}
   const flag = args.includes('--locale') ? args[args.indexOf('--locale') + 1] : undefined;
-  if (!flag && stored) args.push('--locale', stored);
-  const [wasm, bundle, translations, glue] = await Promise.all([download('rscode_bg.wasm?v=8a504956f99f', 0), download('app.bundle?v=8a504956f99f', 1), localeBundle(flag ?? stored ?? navigator.language ?? 'en'), import('./rscode.js?v=8a504956f99f')]);
+  if (!flag) args.push('--locale', stored ?? 'en');
+  const [wasm, bundle, translations, glue] = await Promise.all([download('rscode_bg.wasm?v=2f98554d86d8', 0), download('app.bundle?v=2f98554d86d8', 1), localeBundle(flag ?? stored ?? 'en'), import('./rscode.js?v=2f98554d86d8')]);
   text.textContent = 'Starting…';
   await glue.default({ module_or_path: await wasm.arrayBuffer() });
   if (translations) glue.mount(new Uint8Array(translations));
