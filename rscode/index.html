@@ -1,4 +1,6 @@
 <!doctype html>
+<!-- The page of RSCode in the browser (port/tools/build-web): it downloads the app, its files and the display language,
+     puts the stored files back and starts the app. build-web replaces every ?v=7046012a34a1 with the stamp of the build. -->
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +13,7 @@ html,body{margin:0;height:100%;background:#1e1e1e;overflow:hidden;color:#ccc;fon
 a{color:#4daafc}
 </style>
 <div id="status"><div id="text">Loading RSCode…</div><div id="bar"><div id="fill"></div></div>
-<div style="color:#888;max-width:520px">Experimental browser build. Nothing is saved between visits, and extensions, the terminal and search do not run.</div></div>
+<div style="color:#888;max-width:520px">Experimental browser build. Files are kept in this browser's storage, and extensions do not run.</div></div>
 <script type="module">
 const text = document.getElementById('text'), fill = document.getElementById('fill'), status = document.getElementById('status');
 const fail = message => { text.textContent = message; document.getElementById('bar').remove(); };
@@ -37,7 +39,7 @@ async function localeBundle(locale) {
   // Browsers report Norwegian as `no` as well as `nb`.
   if (locale === 'no' || locale.startsWith('no-')) locale = 'nb';
   while (locale && !locale.startsWith('en')) {
-    const response = await fetch(`locales/${locale}.bundle?v=127979825418`);
+    const response = await fetch(`locales/${locale}.bundle?v=7046012a34a1`);
     if (response.ok) return response.arrayBuffer();
     const dash = locale.lastIndexOf('-');
     if (dash <= 0) break;
@@ -74,7 +76,7 @@ try {
   try { stored = localStorage.getItem('rscode.locale'); } catch {}
   const flag = args.includes('--locale') ? args[args.indexOf('--locale') + 1] : undefined;
   if (!flag) args.push('--locale', stored ?? 'en');
-  const [wasm, bundle, translations, glue] = await Promise.all([download('rscode_bg.wasm?v=127979825418', 0), download('app.bundle?v=127979825418', 1), localeBundle(flag ?? stored ?? 'en'), import('./rscode.js?v=127979825418')]);
+  const [wasm, bundle, translations, glue] = await Promise.all([download('rscode_bg.wasm?v=7046012a34a1', 0), download('app.bundle?v=7046012a34a1', 1), localeBundle(flag ?? stored ?? 'en'), import('./rscode.js?v=7046012a34a1')]);
   text.textContent = 'Starting…';
   await glue.default({ module_or_path: await wasm.arrayBuffer() });
   if (translations) glue.mount(new Uint8Array(translations));
