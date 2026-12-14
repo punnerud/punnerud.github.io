@@ -1,8 +1,8 @@
-import { language, store } from './snippets/app-0cd1cead3f0174fd/inline0.js?v=11a187708ad8';
-import { ask, pick } from './snippets/app-0cd1cead3f0174fd/src/file_dialog/web.js?v=11a187708ad8';
-import { picked_key, show_key_picker, show_login, store_user, stored_user } from './snippets/app-0cd1cead3f0174fd/src/tailnet_remote.js?v=11a187708ad8';
-import { download, keep_open, put, remove as remove2, share, take_open } from './snippets/app-0cd1cead3f0174fd/src/web_storage.js?v=11a187708ad8';
-import { create, hide, hole, keep_holes, page, place, remove } from './snippets/app-0cd1cead3f0174fd/src/webview/preview.js?v=11a187708ad8';
+import { language, store } from './snippets/app-0cd1cead3f0174fd/inline0.js?v=16bbdd97d8c1';
+import { ask, pick } from './snippets/app-0cd1cead3f0174fd/src/file_dialog/web.js?v=16bbdd97d8c1';
+import { picked_key, show_key_picker, show_login, store_user, stored_user } from './snippets/app-0cd1cead3f0174fd/src/tailnet_remote.js?v=16bbdd97d8c1';
+import { download, keep_open, put, remove as remove2, share, take_open } from './snippets/app-0cd1cead3f0174fd/src/web_storage.js?v=16bbdd97d8c1';
+import { create, hide, hole, keep_holes, page, place, remove } from './snippets/app-0cd1cead3f0174fd/src/webview/preview.js?v=16bbdd97d8c1';
 import * as import1 from "./snippets/app-0cd1cead3f0174fd/src/web_storage.js"
 import * as import2 from "./snippets/app-0cd1cead3f0174fd/src/web_storage.js"
 import * as import3 from "./snippets/app-0cd1cead3f0174fd/src/tailnet_remote.js"
