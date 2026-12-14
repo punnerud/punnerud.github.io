@@ -1,9 +1,10 @@
-import { language, store } from './snippets/app-0cd1cead3f0174fd/inline0.js?v=4ff4095919fb';
-import { ask, pick } from './snippets/app-0cd1cead3f0174fd/src/file_dialog/web.js?v=4ff4095919fb';
-import { download, put, remove as remove2, share } from './snippets/app-0cd1cead3f0174fd/src/web_storage.js?v=4ff4095919fb';
-import { create, hide, place, remove } from './snippets/app-0cd1cead3f0174fd/src/webview/preview.js?v=4ff4095919fb';
+import { language, store } from './snippets/app-0cd1cead3f0174fd/inline0.js?v=4a3a8c4b8971';
+import { ask, pick } from './snippets/app-0cd1cead3f0174fd/src/file_dialog/web.js?v=4a3a8c4b8971';
+import { download, put, remove as remove2, share } from './snippets/app-0cd1cead3f0174fd/src/web_storage.js?v=4a3a8c4b8971';
+import { create, hide, place, remove } from './snippets/app-0cd1cead3f0174fd/src/webview/preview.js?v=4a3a8c4b8971';
 import * as import1 from "./snippets/app-0cd1cead3f0174fd/src/web_storage.js"
-import * as import2 from "./snippets/app-0cd1cead3f0174fd/inline0.js"
+import * as import2 from "./snippets/app-0cd1cead3f0174fd/src/web_storage.js"
+import * as import3 from "./snippets/app-0cd1cead3f0174fd/inline0.js"
 
 
 /**
@@ -2920,7 +2921,8 @@ function __wbg_get_imports() {
         __proto__: null,
         "./rscode_bg.js": import0,
         "./snippets/app-0cd1cead3f0174fd/src/web_storage.js": import1,
-        "./snippets/app-0cd1cead3f0174fd/inline0.js": import2,
+        "./snippets/app-0cd1cead3f0174fd/src/web_storage.js": import2,
+        "./snippets/app-0cd1cead3f0174fd/inline0.js": import3,
     };
 }
 
