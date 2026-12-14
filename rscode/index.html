@@ -31,13 +31,32 @@ async function download(url, index) {
   }
   return new Blob(chunks, { type: response.headers.get('content-type') || '' });
 }
+// The translations of `locale` or of its shorter form (nb-NO, then nb), fetched only for that language; English has none.
+async function localeBundle(locale) {
+  locale = locale.toLowerCase();
+  // Browsers report Norwegian as `no` as well as `nb`.
+  if (locale === 'no' || locale.startsWith('no-')) locale = 'nb';
+  while (locale && !locale.startsWith('en')) {
+    const response = await fetch(`locales/${locale}.bundle?v=81eee454e808`);
+    if (response.ok) return response.arrayBuffer();
+    const dash = locale.lastIndexOf('-');
+    if (dash <= 0) break;
+    locale = locale.slice(0, dash);
+  }
+}
 try {
   if (!navigator.gpu) throw new Error('This browser has no WebGPU. Use a current Chrome, Edge, Safari or Firefox.');
-  const [wasm, bundle, glue] = await Promise.all([download('rscode_bg.wasm', 0), download('app.bundle', 1), import('./rscode.js')]);
+  // Every ?arg= of the address is a command line argument, as in ?arg=--locale&arg=de.
+  const args = new URLSearchParams(location.search).getAll('arg');
+  // The display language: --locale, else the one picked in the app (kept in localStorage), else the browser's.
+  let stored = null;
+  try { stored = localStorage.getItem('rscode.locale'); } catch {}
+  const flag = args.includes('--locale') ? args[args.indexOf('--locale') + 1] : undefined;
+  if (!flag && stored) args.push('--locale', stored);
+  const [wasm, bundle, translations, glue] = await Promise.all([download('rscode_bg.wasm?v=81eee454e808', 0), download('app.bundle?v=81eee454e808', 1), localeBundle(flag ?? stored ?? navigator.language ?? 'en'), import('./rscode.js?v=81eee454e808')]);
   text.textContent = 'Starting…';
   await glue.default({ module_or_path: await wasm.arrayBuffer() });
-  // Every ?arg= of the address is a command line argument, as in ?arg=--locale&arg=nb.
-  const args = new URLSearchParams(location.search).getAll('arg');
+  if (translations) glue.mount(new Uint8Array(translations));
   glue.start(new Uint8Array(await bundle.arrayBuffer()), args);
   status.remove();
 } catch (error) { console.error(error); fail(String(error.message || error)); }
