@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src data:">
+<title>Rattle programs in your browser (experimental, not verified)</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+<h1>Rattle programs in your browser</h1>
+<p>Rattle is a Rust-like language with proofs. <a href="https://github.com/punnerud/rattle-mpe">Rattle MPE</a> is a port of it to macOS. It has an experimental command that builds a program as WebAssembly. The programs below were built with it.</p>
+<div class="warning">
+<p><strong>Experimental, not verified.</strong> Nothing here says that a module does what its source says.</p>
+<p>There are no threads and no sockets. You can't compile your own code on this page.</p>
+</div>
+<p>How the command works: <a href="https://github.com/punnerud/rattle-mpe/blob/main/rattle/tools/rattle-wasm/README.md">the rattle-wasm README</a>.</p>
+<noscript><p><strong>You need JavaScript to run the programs.</strong></p></noscript>
+</header>
+<main>
+<section class="card example" id="hello" data-module="modules/hello.wasm.gz" aria-labelledby="hello-title">
+<h2 id="hello-title">Hello</h2>
+<p>Prints a line, fills a vector and adds it up.</p>
+<pre class="source" tabindex="0" role="region" aria-label="Source of Hello"><code>//! A small program for `rattle-wasm build --html`. Experimental, not verified.
+
+fn main() -&gt; u8 {
+    println!(&quot;Hello from Rattle, as WebAssembly&quot;);
+    let mut values: Vec&lt;u64&gt; = Vec::new();
+    let mut n = 1u64;
+    while n &lt;= 10 {
+        values.push(n * n);
+        n += 1;
+    }
+    let mut sum = 0u64;
+    for value in &amp;values {
+        sum += *value;
+    }
+    println!(&quot;The squares of 1 to 10 add up to {sum}&quot;);
+    0
+}
+</code></pre>
+<button type="button" class="run" disabled>Run</button>
+<button type="button" class="stop" disabled>Stop</button>
+<p class="status" role="status"></p>
+<pre class="output" tabindex="0" role="region" aria-label="Output of Hello"></pre>
+</section>
+<section class="card example" id="primes" data-module="modules/primes.wasm.gz" aria-labelledby="primes-title">
+<h2 id="primes-title">Primes and factors</h2>
+<p>Computes with a sieve, iterators and an enum.</p>
+<pre class="source" tabindex="0" role="region" aria-label="Source of Primes and factors"><code>// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+#![dialect(Rust)]
+
+const LIMIT: usize = 100;
+
+fn sieve(limit: usize) -&gt; Vec&lt;usize&gt; {
+    let mut is_prime = vec![true; limit + 1];
+    let mut n = 2;
+    while n * n &lt;= limit {
+        if is_prime[n] {
+            for multiple in (n * n..=limit).step_by(n) {
+                is_prime[multiple] = false;
+            }
+        }
+        n += 1;
+    }
+    (2..=limit).filter(|&amp;n| is_prime[n]).collect()
+}
+
+/// Yields the prime factors of a number, smallest first.
+struct Factors {
+    remaining: u64,
+    divisor: u64,
+}
+
+impl Factors {
+    fn of(n: u64) -&gt; Self {
+        Factors { remaining: n, divisor: 2 }
+    }
+}
+
+impl Iterator for Factors {
+    type Item = u64;
+
+    fn next(&amp;mut self) -&gt; Option&lt;Self::Item&gt; {
+        while self.remaining &gt; 1 {
+            if self.remaining % self.divisor == 0 {
+                self.remaining /= self.divisor;
+                return Some(self.divisor);
+            }
+            self.divisor += 1;
+        }
+        None
+    }
+}
+
+#[derive(Debug)]
+enum Kind {
+    Deficient,
+    Perfect,
+    Abundant { excess: u64 },
+}
+
+fn classify(n: u64) -&gt; Kind {
+    match (1..n).filter(|d| n % d == 0).sum::&lt;u64&gt;() {
+        sum if sum == n =&gt; Kind::Perfect,
+        sum if sum &gt; n =&gt; Kind::Abundant { excess: sum - n },
+        _ =&gt; Kind::Deficient,
+    }
+}
+
+fn main() {
+    let primes = sieve(LIMIT);
+    println!(&quot;There are {} primes up to {LIMIT}&quot;, primes.len());
+    println!(&quot;The first ten: {:?}&quot;, &amp;primes[..10]);
+
+    let twins: Vec&lt;(usize, usize)&gt; = primes
+        .windows(2)
+        .filter(|pair| pair[1] - pair[0] == 2)
+        .map(|pair| (pair[0], pair[1]))
+        .collect();
+    println!(&quot;Twin primes: {twins:?}&quot;);
+
+    for n in [28, 97, 360, 496, 1001] {
+        let factors: Vec&lt;String&gt; = Factors::of(n).map(|f| f.to_string()).collect();
+        println!(&quot;{n:&gt;4} = {} ({:?})&quot;, factors.join(&quot; x &quot;), classify(n));
+    }
+
+    if let Some(largest) = Factors::of(9_876_543_210).max() {
+        println!(&quot;The largest prime factor of 9876543210 is {largest}&quot;);
+    }
+}
+</code></pre>
+<button type="button" class="run" disabled>Run</button>
+<button type="button" class="stop" disabled>Stop</button>
+<p class="status" role="status"></p>
+<pre class="output" tabindex="0" role="region" aria-label="Output of Primes and factors"></pre>
+</section>
+<section class="card example" id="words" data-module="modules/words.wasm.gz" aria-labelledby="words-title">
+<h2 id="words-title">Word frequency</h2>
+<p>Uses the heap: strings, vectors and sorting.</p>
+<pre class="source" tabindex="0" role="region" aria-label="Source of Word frequency"><code>// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+#![dialect(Rust)]
+
+const TEXT: &amp;str = &quot;The rain fell on the roof, and the rain fell on the road. \
+The road was long, and the night was longer. \
+Was anyone still awake? Only the lighthouse keeper was!&quot;;
+
+#[derive(Debug)]
+struct WordCount {
+    word: String,
+    count: usize,
+}
+
+fn normalize(word: &amp;str) -&gt; String {
+    word.chars()
+        .filter(|c| c.is_alphabetic())
+        .collect::&lt;String&gt;()
+        .to_lowercase()
+}
+
+fn count_words(words: &amp;[String]) -&gt; Vec&lt;WordCount&gt; {
+    let mut counts: Vec&lt;WordCount&gt; = Vec::new();
+    for word in words {
+        match counts.iter_mut().find(|entry| entry.word == *word) {
+            Some(entry) =&gt; entry.count += 1,
+            None =&gt; counts.push(WordCount {
+                word: word.clone(),
+                count: 1,
+            }),
+        }
+    }
+    counts
+}
+
+fn main() {
+    let words: Vec&lt;String&gt; = TEXT.split_whitespace().map(normalize).collect();
+    let sentences = TEXT.chars().filter(|c| matches!(c, &#x27;.&#x27; | &#x27;?&#x27; | &#x27;!&#x27;)).count();
+    let letters: usize = words.iter().map(|w| w.len()).sum();
+
+    println!(&quot;Words: {}&quot;, words.len());
+    println!(&quot;Sentences: {sentences}&quot;);
+    println!(
+        &quot;Average word length: {:.2}&quot;,
+        letters as f64 / words.len() as f64
+    );
+
+    if let Some(longest) = words.iter().max_by_key(|w| w.len()) {
+        println!(&quot;Longest word: {longest}&quot;);
+    }
+
+    let mut counts = count_words(&amp;words);
+    counts.sort_by(|a, b| b.count.cmp(&amp;a.count).then_with(|| a.word.cmp(&amp;b.word)));
+
+    println!(&quot;\nMost common words:&quot;);
+    for (rank, entry) in counts.iter().take(5).enumerate() {
+        println!(&quot;{}. {:&lt;8} {}&quot;, rank + 1, entry.word, &quot;#&quot;.repeat(entry.count));
+    }
+
+    let once: Vec&lt;&amp;str&gt; = counts
+        .iter()
+        .filter(|entry| entry.count == 1)
+        .map(|entry| entry.word.as_str())
+        .collect();
+    println!(&quot;\nUsed only once: {}&quot;, once.join(&quot;, &quot;));
+}
+</code></pre>
+<button type="button" class="run" disabled>Run</button>
+<button type="button" class="stop" disabled>Stop</button>
+<p class="status" role="status"></p>
+<pre class="output" tabindex="0" role="region" aria-label="Output of Word frequency"></pre>
+</section>
+<section class="card example" id="panic" data-module="modules/panic.wasm.gz" aria-labelledby="panic-title">
+<h2 id="panic-title">A panic</h2>
+<p>A meter that stops on Sunday: a subtraction overflows. The message is in the output.</p>
+<pre class="source" tabindex="0" role="region" aria-label="Source of A panic"><code>// Copyright 2026 Anthropic PBC
+// SPDX-License-Identifier: Apache-2.0
+
+#![dialect(Rust)]
+
+struct RingBuffer&lt;T&gt; {
+    items: Vec&lt;T&gt;,
+    capacity: usize,
+    oldest: usize,
+}
+
+impl&lt;T&gt; RingBuffer&lt;T&gt; {
+    fn new(capacity: usize) -&gt; Self {
+        RingBuffer {
+            items: Vec::with_capacity(capacity),
+            capacity,
+            oldest: 0,
+        }
+    }
+
+    /// Adds an item and returns the one it pushed out, if any.
+    fn push(&amp;mut self, item: T) -&gt; Option&lt;T&gt; {
+        if self.items.len() &lt; self.capacity {
+            self.items.push(item);
+            return None;
+        }
+        let evicted = std::mem::replace(&amp;mut self.items[self.oldest], item);
+        self.oldest = (self.oldest + 1) % self.capacity;
+        Some(evicted)
+    }
+
+    fn newest(&amp;self) -&gt; Option&lt;&amp;T&gt; {
+        if self.items.is_empty() {
+            return None;
+        }
+        let len = self.items.len();
+        self.items.get((self.oldest + len - 1) % len)
+    }
+}
+
+trait Measure {
+    fn amount(&amp;self) -&gt; u32;
+}
+
+impl&lt;T: Measure&gt; RingBuffer&lt;T&gt; {
+    fn average(&amp;self) -&gt; f64 {
+        let total: u32 = self.items.iter().map(|item| item.amount()).sum();
+        f64::from(total) / self.items.len() as f64
+    }
+
+    fn peak(&amp;self) -&gt; Option&lt;&amp;T&gt; {
+        self.items.iter().max_by_key(|item| item.amount())
+    }
+}
+
+#[derive(Debug)]
+struct Reading {
+    day: &amp;&#x27;static str,
+    liters: u32,
+}
+
+impl Measure for Reading {
+    fn amount(&amp;self) -&gt; u32 {
+        self.liters
+    }
+}
+
+fn main() {
+    let days = [&quot;Mon&quot;, &quot;Tue&quot;, &quot;Wed&quot;, &quot;Thu&quot;, &quot;Fri&quot;, &quot;Sat&quot;, &quot;Sun&quot;];
+    let usage = [120, 135, 135, 160, 182, 240, 175];
+    let mut recent: RingBuffer&lt;Reading&gt; = RingBuffer::new(3);
+
+    for (day, liters) in days.into_iter().zip(usage) {
+        let change = match recent.newest() {
+            Some(previous) =&gt; liters - previous.liters,
+            None =&gt; 0,
+        };
+        let bar = &quot;#&quot;.repeat((liters / 20) as usize);
+        println!(&quot;{day}: {liters:4} L (+{change}) {bar}&quot;);
+
+        if let Some(old) = recent.push(Reading { day, liters }) {
+            println!(&quot;  dropped {old:?}&quot;);
+        }
+        let peak = recent.peak().expect(&quot;a reading was just added&quot;);
+        println!(&quot;  average {:.1} L, peak on {}&quot;, recent.average(), peak.day);
+    }
+    println!(&quot;Week complete&quot;);
+}
+</code></pre>
+<button type="button" class="run" disabled>Run</button>
+<button type="button" class="stop" disabled>Stop</button>
+<p class="status" role="status"></p>
+<pre class="output" tabindex="0" role="region" aria-label="Output of A panic"></pre>
+</section>
+<section class="card example" id="greet" data-module="modules/greet.wasm.gz" aria-labelledby="greet-title">
+<h2 id="greet-title">Your text</h2>
+<p>Reads the arguments and the input that you type here.</p>
+<pre class="source" tabindex="0" role="region" aria-label="Source of Your text"><code>// SPDX-License-Identifier: Apache-2.0
+
+//! Greets the names given as arguments, then counts the lines and words of its input.
+
+#![dialect(Rust)]
+
+use std::io::{self, BufRead};
+
+fn main() {
+    let names: Vec&lt;String&gt; = std::env::args().skip(1).collect();
+    if names.is_empty() {
+        println!(&quot;Hello, stranger.&quot;);
+    } else {
+        println!(&quot;Hello, {}.&quot;, names.join(&quot; and &quot;));
+    }
+
+    let mut lines = 0;
+    let mut words = 0;
+    let mut longest = String::new();
+    for line in io::stdin().lock().lines() {
+        let line = line.expect(&quot;the input should be UTF-8 text&quot;);
+        lines += 1;
+        for word in line.split_whitespace() {
+            words += 1;
+            if word.chars().count() &gt; longest.chars().count() {
+                longest = word.to_string();
+            }
+        }
+    }
+    println!(&quot;Lines: {lines}&quot;);
+    println!(&quot;Words: {words}&quot;);
+    if words &gt; 0 {
+        println!(&quot;Longest word: {longest}&quot;);
+    }
+}
+</code></pre>
+<label>Arguments, separated by spaces
+<input class="args" type="text" value="Ada Grace" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+<label>Input
+<textarea class="input" rows="4" spellcheck="false">The quick brown fox
+jumps over the extraordinarily lazy dog.
+</textarea></label>
+<button type="button" class="run" disabled>Run</button>
+<button type="button" class="stop" disabled>Stop</button>
+<p class="status" role="status"></p>
+<pre class="output" tabindex="0" role="region" aria-label="Output of Your text"></pre>
+</section>
+
+<section class="card" id="selftest" aria-labelledby="selftest-title">
+<h2 id="selftest-title">Self-test</h2>
+<p>This runs 109 of the 144 program tests in your browser. It compares each status and output with what the test declares.</p>
+<p>35 tests are refused when the module is built: 28 use threads, 6 use sockets or other system calls that the host doesn't have, and 1 uses signals and threads.</p>
+<button type="button" class="run" disabled>Run all tests</button>
+<button type="button" class="stop" disabled>Stop</button>
+<progress value="0" max="1" hidden aria-label="Tests run"></progress>
+<p class="status" role="status"></p>
+<ul id="failures"></ul>
+</section>
+</main>
+<footer>
+<p>The generator and the files that run a module are those of <a href="https://github.com/raysaeed/RattleForge">RattleForge</a> (<code>tools/rattle-wasm</code>, commit <code>c0fd74f</code>), which has them from <a href="https://github.com/mikamika06/rattle-wasm">mikamika06/rattle-wasm</a>. The reuse of freed memory is by <a href="https://github.com/midagedev">midagedev</a>. Apache-2.0.</p>
+<p>Licence and notices: <a href="licenses/LICENSE.txt">licence</a>, <a href="licenses/NOTICE.txt">notice of Rattle MPE</a>, <a href="licenses/rattle-wasm-NOTICE.txt">notice of rattle-wasm</a>, <a href="licenses/RATTLEFORGE-CHANGES.md">RattleForge's changes</a>, <a href="licenses/rattle-wasm-changes.md">changes made for Rattle MPE</a>.</p>
+</footer>
+</body>
+</html>
