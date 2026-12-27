@@ -16,6 +16,7 @@ Their web page, tests and documents aren't here.
 - Refused in the same way: threads, `extern "C"` and `extern "Rust"` functions, and system calls that the
   host doesn't have (src/host_calls.rs, which has to list what host/host.mjs gives).
 - The host refuses to start a module with a system call that it doesn't have, instead of answering ENOSYS.
+- Firefox's error for too deep a recursion counts as a stack overflow, like that of the other engines.
 
 ## Not done
 

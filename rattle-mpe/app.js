@@ -4,10 +4,12 @@
 
 const encoder = new TextEncoder();
 const TEST_SECONDS = 60;
+// What a worker posts last. Everything else says how far it is.
+const ENDS = new Set(['done', 'failed', 'refused']);
 
 // Starts a module. `done` gets one result, also when it is stopped.
-function start(job, output, done, started = () => {}) {
-  const worker = new Worker(new URL('worker.js', document.baseURI), { type: 'module' });
+function start(job, output, done, { script = 'worker.js', note = () => {} } = {}) {
+  const worker = new Worker(new URL(script, document.baseURI), { type: 'module' });
   let over = false;
   const end = (result) => {
     if (over) return;
@@ -17,8 +19,8 @@ function start(job, output, done, started = () => {}) {
   };
   worker.onmessage = ({ data }) => {
     if (data.type === 'output') output(data.stream, data.bytes);
-    else if (data.type === 'started') started();
-    else end(data);
+    else if (ENDS.has(data.type)) end(data);
+    else note(data);
   };
   worker.onerror = (event) => {
     event.preventDefault();
@@ -37,6 +39,7 @@ const inSeconds = (ms) => {
 function describe(result) {
   if (result.type === 'stopped') return 'Stopped by you.';
   if (result.type === 'failed') return `Could not run: ${result.reason}`;
+  if (result.type === 'refused') return 'Not compiled.';
   let text = `Ended with status ${result.status}.`;
   if (result.reason !== 'returned' && result.reason !== 'exit') text += ` Reason: ${result.reason}.`;
   text += ` Running time: ${inSeconds(result.time)}.`;
@@ -51,7 +54,28 @@ for (const section of document.querySelectorAll('.example')) {
   const out = section.querySelector('.output');
   const args = section.querySelector('.args');
   const input = section.querySelector('.input');
+  const own = section.querySelector('.own');
+  const progress = section.querySelector('progress');
   let running = null;
+  let kept = null;
+  let compiled = '';
+
+  // How far the compiler is, for the section where one writes the program.
+  const note = (data) => {
+    if (data.type === 'fetching') {
+      progress.hidden = false;
+      progress.value = data.part;
+      status.textContent = `Fetching the compiler: ${Math.floor(data.part * 100)} %`;
+    } else if (data.type === 'fetched') {
+      kept = data.kept;
+    } else if (data.type === 'compiling') {
+      progress.hidden = true;
+      status.textContent = 'Compiling...';
+    } else if (data.type === 'compiled') {
+      compiled = ` Compiled in ${inSeconds(data.time)}, to ${Math.ceil(data.size / 1024)} KiB.`;
+      status.textContent = 'Running...';
+    }
+  };
 
   run.addEventListener('click', () => {
     if (running) return;
@@ -74,6 +98,8 @@ for (const section of document.querySelectorAll('.example')) {
       env: {},
       input: encoder.encode(input ? input.value : ''),
     };
+    if (own) Object.assign(job, { source: own.value, kept, folder: own.dataset.folder, files: JSON.parse(own.dataset.files) });
+    compiled = '';
     running = start(job, (stream, bytes) => show(stream, decoders[stream].decode(bytes, { stream: true })), (result) => {
       show(1, decoders[1].decode());
       show(2, decoders[2].decode());
@@ -82,8 +108,10 @@ for (const section of document.querySelectorAll('.example')) {
       // A disabled button loses the focus, so give it back to the one that started the run.
       if (document.activeElement === stop) run.focus();
       stop.disabled = true;
-      status.textContent = describe(result);
-    });
+      if (own) progress.hidden = true;
+      if (result.message) show(2, result.message);
+      status.textContent = describe(result) + compiled;
+    }, own ? { script: 'compile-worker.js', note } : {});
   });
   stop.addEventListener('click', () => running && running.stop());
   run.disabled = false;

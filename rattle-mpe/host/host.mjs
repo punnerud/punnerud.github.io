@@ -385,7 +385,8 @@ export function stopped(error) {
   if (error instanceof ExitStatus) return { status: error.status, reason: 'exit' };
   if (error instanceof Aborted) return { status: 132, reason: error.message };
   if (error instanceof Unsupported) return { status: 133, reason: error.message };
-  if (error instanceof RangeError && /call stack|recursion/i.test(error.message)) {
+  // Firefox has an InternalError of its own for it.
+  if ((error instanceof RangeError || error?.name === 'InternalError') && /call stack|recursion/i.test(error.message)) {
     return { status: 132, reason: 'aborted: stack overflow (the engine\'s own stack)' };
   }
   if (error instanceof WebAssembly.RuntimeError) return { status: 133, reason: `trap: ${error.message}`, error };

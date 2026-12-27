@@ -15,12 +15,40 @@
 <p>Rattle is a Rust-like language with proofs. <a href="https://github.com/punnerud/rattle-mpe">Rattle MPE</a> is a port of it to macOS. It has an experimental command that builds a program as WebAssembly. The programs below were built with it.</p>
 <div class="warning">
 <p><strong>Experimental, not verified.</strong> Nothing here says that a module does what its source says.</p>
-<p>There are no threads and no sockets. You can't compile your own code on this page.</p>
+<p>There are no threads and no sockets. You can compile your own code below, but nothing is proved about it.</p>
 </div>
 <p>How the command works: <a href="https://github.com/punnerud/rattle-mpe/blob/main/rattle/tools/rattle-wasm/README.md">the rattle-wasm README</a>.</p>
 <noscript><p><strong>You need JavaScript to run the programs.</strong></p></noscript>
 </header>
 <main>
+<section class="card example" id="own" aria-labelledby="own-title">
+<h2 id="own-title">Your own program</h2>
+<p>The compiler itself runs here, as WebAssembly. The first time, your browser fetches it: 10 MB. What you write stays in your browser.</p>
+<label>Program
+<textarea class="own" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off" data-folder="compiler/abb635f36a58" data-files="[[&quot;rattlec.wasm&quot;,5771384],[&quot;gen.wasm&quot;,387763],[&quot;lib/core.rti&quot;,781979],[&quot;lib/core.rtc&quot;,362334],[&quot;lib/std.rti&quot;,678326],[&quot;lib/std.rtc&quot;,215326],[&quot;lib/core.mir&quot;,799408],[&quot;lib/os.mir&quot;,4228],[&quot;lib/access.mir&quot;,81],[&quot;lib/global.mir&quot;,165],[&quot;lib/alloc.mir&quot;,52099],[&quot;lib/heap.mir&quot;,27971],[&quot;lib/std.mir&quot;,814639]]">fn is_prime(n: u32) -&gt; bool {
+    let mut d = 2;
+    while d * d &lt;= n {
+        if n % d == 0 {
+            return false;
+        }
+        d += 1;
+    }
+    n &gt; 1
+}
+
+fn main() {
+    let found: Vec&lt;u32&gt; = (0..50).filter(|n| is_prime(*n)).collect();
+    println!(&quot;{found:?}&quot;);
+    println!(&quot;They add up to {}&quot;, found.iter().sum::&lt;u32&gt;());
+}
+</textarea></label>
+<button type="button" class="run" disabled>Compile and run</button>
+<button type="button" class="stop" disabled>Stop</button>
+<progress value="0" max="1" hidden aria-label="The compiler, fetched"></progress>
+<p class="status" role="status"></p>
+<pre class="output" tabindex="0" role="region" aria-label="Output of your program"></pre>
+<p>It is compiled in Rattle's Rust dialect, as a <code>.rs</code> file. Nothing is proved: an overflow or an index out of bounds stops the program with a message. Threads, sockets, signals and the word <code>unsafe</code> are refused.</p>
+</section>
 <section class="card example" id="hello" data-module="modules/hello.wasm.gz" aria-labelledby="hello-title">
 <h2 id="hello-title">Hello</h2>
 <p>Prints a line, fills a vector and adds it up.</p>
