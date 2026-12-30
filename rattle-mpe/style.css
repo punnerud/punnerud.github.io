@@ -101,3 +101,13 @@ progress { display: block; width: 100%; margin-top: 0.5rem; }
 #failures { padding-left: 1.25rem; }
 #failures pre { white-space: pre-wrap; overflow-wrap: anywhere; max-height: 16rem; }
 footer { color: var(--soft); font-size: 0.9rem; padding-top: 0.5rem; padding-bottom: 2rem; }
+
+.lede { font-size: 1.15rem; }
+h3 { font-size: 1rem; margin: 1rem 0 0.25rem; }
+#try { margin-top: 2rem; }
+.command { display: flex; gap: 0.5rem; align-items: stretch; }
+.command pre { flex: 1; min-width: 0; margin: 0; }
+.command button { margin: 0; }
+.table { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.75rem 0.4rem 0; border-bottom: 1px solid var(--line); }

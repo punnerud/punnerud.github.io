@@ -4,23 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src data:">
-<title>Rattle programs in your browser (experimental, not verified)</title>
+<title>Rattle MPE: Rattle on Mac and Linux</title>
+<meta name="description" content="Rattle MPE runs Rattle, a Rust-like language with proofs, natively on Apple silicon Macs and x86-64 Linux. Install it ready-built, or try it in your browser.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="app.js"></script>
+<script type="module" src="copy.js"></script>
 </head>
 <body>
 <header>
-<h1>Rattle programs in your browser</h1>
-<p>Rattle is a Rust-like language with proofs. <a href="https://github.com/punnerud/rattle-mpe">Rattle MPE</a> is a port of it to macOS. It has an experimental command that builds a program as WebAssembly. The programs below were built with it.</p>
+<h1>Rattle MPE</h1>
+<p class="lede">Rattle is a Rust-like language where you write what a function should do, and prove that it does. Rattle MPE runs it natively on Apple silicon Macs and on x86-64 Linux.</p>
+<p><a href="https://github.com/punnerud/rattle-mpe">Source on GitHub</a> · <a href="https://youtu.be/7-bFxudJDDI">Introduction (video, 17 minutes)</a> · <a href="#try">Try it in your browser</a></p>
+</header>
+<main>
+<section class="card" id="install" aria-labelledby="install-title">
+<h2 id="install-title">Install</h2>
+<p>The compiler and the standard library are already built, so there is no long build first.</p>
+<h3 id="mac">Mac (Apple silicon, macOS 13 or later)</h3>
+<div class="command"><pre tabindex="0" role="region" aria-labelledby="mac"><code>brew install punnerud/rattle/rattle-mpe</code></pre><button type="button" class="copy" hidden>Copy</button></div>
+<p>Then <a href="https://github.com/punnerud/rattle-mpe#on-your-mac">your first program on a Mac</a>.</p>
+<h3 id="linux">Linux (x86-64 with AVX2), without sudo</h3>
+<div class="command"><pre tabindex="0" role="region" aria-labelledby="linux"><code>curl -fsSL https://punnerud.github.io/rattle-mpe/install.sh | sh</code></pre><button type="button" class="copy" hidden>Copy</button></div>
+<p>Then <a href="https://github.com/punnerud/rattle-mpe#on-linux">your first program on Linux</a>. You can <a href="install.sh">read the script</a> first.</p>
+</section>
+<section class="card" id="systems" aria-labelledby="systems-title">
+<h2 id="systems-title">Where it runs</h2>
+<div class="table" tabindex="0" role="region" aria-labelledby="systems-title">
+<table>
+<thead><tr><th scope="col">System</th><th scope="col">State</th><th scope="col">Proofs</th></tr></thead>
+<tbody>
+<tr><th scope="row">macOS, ARM64</th><td>Ready to install</td><td>Most of the way, not finished</td></tr>
+<tr><th scope="row">Linux, x86-64</th><td>Ready to install</td><td>The original’s, accepted on our sources</td></tr>
+<tr><th scope="row">WebAssembly</th><td>Try it below</td><td>None</td></tr>
+<tr><th scope="row">Linux, ARM64</th><td>Being tried</td><td>None</td></tr>
+<tr><th scope="row">Windows, x86-64</th><td>Being tried</td><td>None</td></tr>
+</tbody>
+</table>
+</div>
+<p>It is a research preview: don’t use it for anything that matters. <a href="https://github.com/punnerud/rattle-mpe/blob/main/rattle/docs/STATUS.md">What is proved, and what isn’t</a>. Rattle MPE is an independent project that builds on <a href="https://github.com/anthropics/rattle">Anthropic’s Rattle</a>.</p>
+</section>
+<section id="try" aria-labelledby="try-title">
+<h2 id="try-title">Try it in your browser</h2>
+<p>An experimental command builds Rattle programs as WebAssembly. The programs below were built with it, and the compiler itself runs here too. <a href="https://github.com/punnerud/rattle-mpe/blob/main/rattle/tools/rattle-wasm/README.md">How the command works</a>.</p>
 <div class="warning">
 <p><strong>Experimental, not verified.</strong> Nothing here says that a module does what its source says.</p>
 <p>There are no threads and no sockets. You can compile your own code below, but nothing is proved about it.</p>
 </div>
-<p>How the command works: <a href="https://github.com/punnerud/rattle-mpe/blob/main/rattle/tools/rattle-wasm/README.md">the rattle-wasm README</a>.</p>
 <noscript><p><strong>You need JavaScript to run the programs.</strong></p></noscript>
-</header>
-<main>
+</section>
 <section class="card example" id="own" aria-labelledby="own-title">
 <h2 id="own-title">Your own program</h2>
 <p>The compiler itself runs here, as WebAssembly. The first time, your browser fetches it: 10 MB. What you write stays in your browser.</p>
