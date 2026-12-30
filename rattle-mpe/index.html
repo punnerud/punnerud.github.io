@@ -38,6 +38,9 @@ sudo apt update &amp;&amp; sudo apt install rattle-mpe</code></pre><button type=
 <h3 id="windows">Windows (x86-64), in PowerShell: experimental; proofs through WSL</h3>
 <div class="command"><pre tabindex="0" role="region" aria-labelledby="windows"><code>Invoke-WebRequest -UseBasicParsing https://github.com/punnerud/rattle-mpe/releases/download/windows-x64-2026-12-30-2/install.ps1 -OutFile install.ps1
 powershell -ExecutionPolicy RemoteSigned -File install.ps1</code></pre><button type="button" class="copy" hidden>Copy</button></div>
+<h3 id="windows-scoop">Or on Windows with <a href="https://scoop.sh">Scoop</a></h3>
+<div class="command"><pre tabindex="0" role="region" aria-labelledby="windows-scoop"><code>scoop bucket add rattle-mpe https://github.com/punnerud/scoop-rattle
+scoop install rattle-mpe/rattle-mpe</code></pre><button type="button" class="copy" hidden>Copy</button></div>
 <p>Then <a href="https://github.com/punnerud/rattle-mpe#on-windows-itself">your first program on Windows</a>.</p>
 </section>
 <section class="card" id="systems" aria-labelledby="systems-title">
