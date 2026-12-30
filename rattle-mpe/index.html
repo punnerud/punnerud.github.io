@@ -30,6 +30,10 @@
 <h3 id="linux-arm64">Linux on ARM64, also Raspberry Pi 4 and 5: experimental, without proofs</h3>
 <div class="command"><pre tabindex="0" role="region" aria-labelledby="linux-arm64"><code>curl -fsSL https://github.com/punnerud/rattle-mpe/releases/download/linux-arm64-2026-12-30/install-linux-arm64 | sh</code></pre><button type="button" class="copy" hidden>Copy</button></div>
 <p>Then <a href="https://github.com/punnerud/rattle-mpe#on-arm64-linux">your first program on ARM64 Linux</a>.</p>
+<h3 id="windows">Windows (x86-64), in PowerShell: experimental, without proofs</h3>
+<div class="command"><pre tabindex="0" role="region" aria-labelledby="windows"><code>Invoke-WebRequest -UseBasicParsing https://github.com/punnerud/rattle-mpe/releases/download/windows-x64-2026-12-30/install.ps1 -OutFile install.ps1
+powershell -ExecutionPolicy RemoteSigned -File install.ps1</code></pre><button type="button" class="copy" hidden>Copy</button></div>
+<p>Then <a href="https://github.com/punnerud/rattle-mpe#on-windows-itself">your first program on Windows</a>.</p>
 </section>
 <section class="card" id="systems" aria-labelledby="systems-title">
 <h2 id="systems-title">Where it runs</h2>
@@ -41,12 +45,12 @@
 <tr><th scope="row">Linux, x86-64</th><td>Ready</td><td>Yes</td></tr>
 <tr><th scope="row">WebAssembly</th><td><a href="#try">Try it</a></td><td>None</td></tr>
 <tr><th scope="row">Linux, ARM64</th><td><a href="#linux-arm64">Try it</a></td><td>None</td></tr>
-<tr><th scope="row">Windows, in WSL</th><td><a href="https://github.com/punnerud/rattle-mpe#on-windows">Ready</a></td><td>As Linux</td></tr>
-<tr><th scope="row">Windows, native</th><td>Not yet</td><td>None</td></tr>
+<tr><th scope="row">Windows, in WSL</th><td><a href="https://github.com/punnerud/rattle-mpe#on-windows-in-wsl">Ready</a></td><td>As Linux</td></tr>
+<tr><th scope="row">Windows, native</th><td><a href="#windows">Try it</a></td><td>None</td></tr>
 </tbody>
 </table>
 </div>
-<p>The proofs are the original’s: on Linux accepted on our sources, and on the Mac extended to ARM64 and macOS, which isn’t finished. ARM64 Linux has a first experimental build, also made for the Raspberry Pi 4 and 5, but no real Pi has run it yet. Programs that run on Windows itself are being tried.</p>
+<p>The proofs are the original’s: on Linux accepted on our sources, and on the Mac extended to ARM64 and macOS, which isn’t finished. ARM64 Linux and Windows itself have first experimental builds. The ARM64 one is also made for the Raspberry Pi 4 and 5, but no real Pi has run it yet.</p>
 <p>It is a research preview: don’t use it for anything that matters. <a href="https://github.com/punnerud/rattle-mpe/blob/main/rattle/docs/STATUS.md">What is proved, and what isn’t</a>. Rattle MPE is an independent project that builds on <a href="https://github.com/anthropics/rattle">Anthropic’s Rattle</a>.</p>
 </section>
 <section id="try" aria-labelledby="try-title">
