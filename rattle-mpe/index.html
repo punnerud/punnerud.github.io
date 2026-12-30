@@ -27,6 +27,11 @@
 <h3 id="linux">Linux (x86-64 with AVX2), without sudo</h3>
 <div class="command"><pre tabindex="0" role="region" aria-labelledby="linux"><code>curl -fsSL https://punnerud.github.io/rattle-mpe/install.sh | sh</code></pre><button type="button" class="copy" hidden>Copy</button></div>
 <p>Then <a href="https://github.com/punnerud/rattle-mpe#on-linux">your first program on Linux</a>. You can <a href="install.sh">read the script</a> first.</p>
+<h3 id="linux-apt">Or with <code>apt</code> on Ubuntu and Debian (x86-64)</h3>
+<div class="command"><pre tabindex="0" role="region" aria-labelledby="linux-apt"><code>sudo install -d /etc/apt/keyrings
+curl -fsSL https://punnerud.github.io/rattle-apt/key.asc | sudo tee /etc/apt/keyrings/rattle-mpe.asc &gt; /dev/null
+echo "deb [arch=amd64 signed-by=/etc/apt/keyrings/rattle-mpe.asc] https://punnerud.github.io/rattle-apt stable main" | sudo tee /etc/apt/sources.list.d/rattle-mpe.list
+sudo apt update &amp;&amp; sudo apt install rattle-mpe</code></pre><button type="button" class="copy" hidden>Copy</button></div>
 <h3 id="linux-arm64">Linux on ARM64, also Raspberry Pi 4 and 5: experimental, without proofs</h3>
 <div class="command"><pre tabindex="0" role="region" aria-labelledby="linux-arm64"><code>curl -fsSL https://github.com/punnerud/rattle-mpe/releases/download/linux-arm64-2026-12-30-2/install-linux-arm64 | sh</code></pre><button type="button" class="copy" hidden>Copy</button></div>
 <p>Then <a href="https://github.com/punnerud/rattle-mpe#on-arm64-linux">your first program on ARM64 Linux</a>.</p>
